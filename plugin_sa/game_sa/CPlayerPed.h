@@ -8,7 +8,7 @@
 
 #include "PluginBase.h"
 #include "CPed.h"
-#include "eWeaponType.h"
+#include "CWeaponInfo.h"
 #include "CPad.h"
 #include "eSprintType.h"
 

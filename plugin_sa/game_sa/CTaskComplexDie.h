@@ -8,7 +8,7 @@ Do not delete this comment block. Respect others' work!
 
 #include "PluginBase.h"
 #include "CTaskComplex.h"
-#include "eWeaponType.h"
+#include "CWeaponInfo.h"
 #include "CVehicle.h"
 
 class PLUGIN_API CTaskComplexDie : public CTaskComplex {

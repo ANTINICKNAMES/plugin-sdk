@@ -7,7 +7,7 @@
 #include "CTaskSimpleFight.h"
 
 tMeleeComboSet* CTaskSimpleFight::m_aComboData = (tMeleeComboSet*)0xC170D0; //[13];
-CVector& CTaskSimpleFight::m_aHitOffset = *(CVector*)0xC177D0; //[7];
+CVector* CTaskSimpleFight::m_aHitOffset = (CVector*)0xC177D0; //[7];
 CColModel& CTaskSimpleFight::m_sStrikeColModel = *(CColModel*)0xC17824;
 CCollisionData& CTaskSimpleFight::m_sStrikeColData = *(CCollisionData*)0xC17854;
 CColSphere* CTaskSimpleFight::m_sStrikeSpheres = (CColSphere*)0xC17884; //[1];

@@ -7,11 +7,16 @@
 #pragma once
 #include "PluginBase.h"
 #include "CClumpModelInfo.h"
-#include "eWeaponType.h"
+#include "CWeaponInfo.h"
 
-class PLUGIN_API CWeaponModelInfo : public CClumpModelInfo {
+class PLUGIN_API CWeaponModelInfo : public CClumpModelInfo 
+{
 public:
-	eWeaponType m_weaponInfo;
+    void SetWeaponInfo(int weapon)  { m_weaponInfo = weapon; }
+    int GetWeaponInfo()             { return m_weaponInfo; }
+
+private:
+    int32 m_weaponInfo;
 };
 
 

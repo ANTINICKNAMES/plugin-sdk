@@ -6,6 +6,7 @@
 */
 #pragma once
 
+/*
 enum eStatModAbilities {
     STAT_MOD_0 = 0,
     STAT_MOD_1 = 1,
@@ -24,3 +25,4 @@ enum eStatModAbilities {
     STAT_MOD_14 = 14,
     STAT_MOD_15 = 15
 };
+*/

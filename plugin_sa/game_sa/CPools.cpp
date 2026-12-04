@@ -16,6 +16,7 @@ CPool<CTask, char[128]> *&CPools::ms_pTaskPool            = *(CPool<CTask, char[
 CPool<CPedIntelligence> *&CPools::ms_pPedIntelligencePool = *(CPool<CPedIntelligence> **)0xB744C0;
 CPool<CPtrNodeSingleLink> *&ms_pPtrNodeSingleLinkPool     = *(CPool<CPtrNodeSingleLink> **)0xB74484;
 CPool<CPtrNodeDoubleLink> *&ms_pPtrNodeDoubleLinkPool     = *(CPool<CPtrNodeDoubleLink> **)0xB74488;
+//CPool<CStuntJump> *&mp_poolStuntJumps                     = *(CPool<CStuntJump>**)0xA9A888;
 
 // Converted from cdecl int CPools::CheckBuildingAtomics(void) 0x550170
 int CPools::CheckBuildingAtomics() {

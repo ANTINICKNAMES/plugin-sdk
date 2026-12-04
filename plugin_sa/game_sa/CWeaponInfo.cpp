@@ -6,6 +6,8 @@
 */
 #include "CWeaponInfo.h"
 
+float ATTACK_ANIM_RATE = 0.033333335f;
+
 CWeaponInfo::CWeaponInfo()
 {
 	((void (__thiscall *)(CWeaponInfo *))0x743C30)(this);
@@ -23,19 +25,19 @@ void CWeaponInfo::LoadWeaponData()
 	((void (__cdecl *)())0x5BE670)();
 }
 
-CWeaponInfo *CWeaponInfo::GetWeaponInfo(eWeaponType weaponType, unsigned char skill)
+CWeaponInfo *CWeaponInfo::GetWeaponInfo(eWeaponType WeaponType, int8 nSkillLevel)
 {
-	return ((CWeaponInfo *(__cdecl *)(eWeaponType, unsigned char))0x743C60)(weaponType, skill);
+	return ((CWeaponInfo *(__cdecl *)(eWeaponType, int8))0x743C60)(WeaponType, nSkillLevel);
 }
 
-eWeaponType CWeaponInfo::FindWeaponType(char *name)
+eWeaponType CWeaponInfo::FindWeaponType(char* pString)
 {
-	return ((eWeaponType (__cdecl *)(char *))0x743D10)(name);
+	return ((eWeaponType (__cdecl *)(char *))0x743D10)(pString);
 }
 
-eWeaponFire CWeaponInfo::FindWeaponFireType(char *name)
+eFireType CWeaponInfo::FindWeaponFireType(char* pString)
 {
-	return ((eWeaponFire (__cdecl *)(char *))0x5BCF30)(name);
+	return ((eFireType(__cdecl *)(char *))0x5BCF30)(pString);
 }
 
 void CWeaponInfo::Initialise()
@@ -89,4 +91,4 @@ uint16 CWeaponInfo::GetReloadSampleTimeB(bool bDuck)
 }
 
 CWeaponInfo *aWeaponInfo = (CWeaponInfo *)0xC8AAB8;
-tAnimAimOffsets *ms_aWeaponAimOffsets = (tAnimAimOffsets*)0xC8A8A8;
+tAnimAimOffsets* CWeaponInfo::ms_aWeaponAimOffsets = (tAnimAimOffsets*)0xC8A8A8;

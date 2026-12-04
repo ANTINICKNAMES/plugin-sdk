@@ -6,6 +6,8 @@
 */
 #include "CTaskSimpleUseGun.h"
 
+float& CTaskSimpleUseGun::WEAPON_RE_AIM_RATE = *(float*)0x8D2E64;
+
 CTaskSimpleUseGun::CTaskSimpleUseGun(CEntity *pTargetEntity, CVector vecTarget, int8 nCommand, int16 nBurstLength, bool bAimImmediate)    : CTaskSimple(plugin::dummy)
 {
     plugin::CallMethod<0x61DE60, CTaskSimpleUseGun*, CEntity*, CVector, int8, int16, bool>(this, pTargetEntity, vecTarget, nCommand, nBurstLength, bAimImmediate);

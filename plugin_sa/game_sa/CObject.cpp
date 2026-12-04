@@ -6,6 +6,13 @@
 */
 #include "CObject.h"
 
+uint16& CObject::nNoTempObjects = *(uint16*)0xBB4A70;
+//int16& CObject::nBodyCastHealth = *(int16*)0x;
+float& CObject::fDistToNearestTree = *(float*)0x8D0A20;
+
+bool& CObject::bArea51SamSiteDisabled = *(bool*)0xBB4A72;
+bool& CObject::bAircraftCarrierSamSiteDisabled = *(bool*)0x8D0A24;
+
 void* CObject::operator new(unsigned int size) {
     return plugin::CallAndReturn<void*, 0x5A1EE0, unsigned int>(size);
 }

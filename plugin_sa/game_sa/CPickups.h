@@ -8,7 +8,7 @@
 #include "PluginBase.h"
 #include "CPickup.h"
 #include "tPickupMessage.h"
-#include "eWeaponType.h"
+#include "CWeaponInfo.h"
 
 class CEntity;
 

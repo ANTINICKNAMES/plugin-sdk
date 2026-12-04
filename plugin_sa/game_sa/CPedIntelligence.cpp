@@ -149,13 +149,13 @@ void CPedIntelligence::SetSeeingRange(float range) {
 }
 
 // Converted from thiscall bool CPedIntelligence::IsInHearingRange(CVector const& posn) 0x600C00 
-bool CPedIntelligence::IsInHearingRange(CVector const& posn) {
-	return plugin::CallMethodAndReturn<bool, 0x600C00, CPedIntelligence*, CVector const&>(this, posn);
+bool CPedIntelligence::IsInHearingRange(const CVector& vTarget) {
+	return plugin::CallMethodAndReturn<bool, 0x600C00, CPedIntelligence*, const CVector&>(this, vTarget);
 }
 
 // Converted from thiscall bool CPedIntelligence::IsInSeeingRange(CVector const& posn) 0x600C60 
-bool CPedIntelligence::IsInSeeingRange(CVector const& posn) {
-	return plugin::CallMethodAndReturn<bool, 0x600C60, CPedIntelligence*, CVector const&>(this, posn);
+bool CPedIntelligence::IsInSeeingRange(const CVector& vTarget) {
+	return plugin::CallMethodAndReturn<bool, 0x600C60, CPedIntelligence*, const CVector&>(this, vTarget);
 }
 
 // Converted from thiscall bool CPedIntelligence::FindRespectedFriendInInformRange(void) 0x600CF0 

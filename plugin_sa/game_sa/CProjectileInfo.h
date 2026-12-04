@@ -6,7 +6,7 @@
 */
 #pragma once
 #include "PluginBase.h"
-#include "eWeaponType.h"
+#include "CWeaponInfo.h"
 #include "CProjectile.h"
 #include "FxSystem_c.h"
 

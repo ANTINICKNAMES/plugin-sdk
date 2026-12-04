@@ -244,8 +244,8 @@ public:
 
     void SetHearingRange(float fRange);
     void SetSeeingRange(float fRange);
-    bool IsInHearingRange(CVector const& vTarget);
-    bool IsInSeeingRange(CVector const& vTarget);
+    bool IsInHearingRange(const CVector& vTarget);
+    bool IsInSeeingRange(const CVector& vTarget);
     //bool IsInSeeingRange(CEntity* entity);
     float GetSenseRange() { return m_fSeeingRange; }
     float CanSeeEntityWithLights(CEntity const* pTargetEnt, bool bHasSeenEnt);

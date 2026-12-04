@@ -8,7 +8,7 @@
 
 #include "PluginBase.h"
 #include "eWeaponFlags.h"
-#include "eWeaponType.h"
+#include "CWeaponInfo.h"
 #include "eWeaponFire.h"
 #include "CVector.h"
 #include "AnimManagerData.h" //#include "eAnimations.h"
@@ -20,6 +20,14 @@
 #define WEAPONINFO_NUM_WEAPONS_WITH_SKILLS 11
 #define WEAPONINFO_NUM_WEAPONS 46
 
+// also this
+#define WEAPONINFO_FIRST_SKILLWEAPON = WEAPONTYPE_PISTOL;
+#define WEAPONINFO_LAST_SKILLWEAPON = WEAPONTYPE_TEC9;
+
+#define WEAPONINFO_ANIM_AIM_FIRST = 11;
+#define WEAPONINFO_ANIM_AIM_LAST = 31;
+
+/*
 enum eWeaponSlot
 {
 	WEAPONSLOT_TYPE_UNARMED = 0,
@@ -36,6 +44,88 @@ enum eWeaponSlot
 	WEAPONSLOT_TYPE_PARACHUTE,
 	WEAPONSLOT_TYPE_DETONATOR,
 	WEAPONSLOT_MAX // NOTSA
+};
+*/
+
+enum eWeaponType
+{
+	WEAPONTYPE_UNARMED = 0,
+	WEAPONTYPE_BRASSKNUCKLE,
+	WEAPONTYPE_GOLFCLUB,
+	WEAPONTYPE_NIGHTSTICK,
+	WEAPONTYPE_KNIFE,
+	WEAPONTYPE_BASEBALLBAT,
+	WEAPONTYPE_SHOVEL,
+	WEAPONTYPE_POOL_CUE,
+	WEAPONTYPE_KATANA,
+	WEAPONTYPE_CHAINSAW,
+	WEAPONTYPE_DILDO1,
+	WEAPONTYPE_DILDO2,
+	WEAPONTYPE_VIBE1,
+	WEAPONTYPE_VIBE2,
+	WEAPONTYPE_FLOWERS,
+	WEAPONTYPE_CANE,
+	WEAPONTYPE_GRENADE,
+	WEAPONTYPE_TEARGAS,
+	WEAPONTYPE_MOLOTOV,
+	WEAPONTYPE_ROCKET,
+	WEAPONTYPE_ROCKET_HS,
+	WEAPONTYPE_FREEFALL_BOMB,
+	WEAPONTYPE_PISTOL,
+	WEAPONTYPE_PISTOL_SILENCED,
+	WEAPONTYPE_DESERT_EAGLE,
+	WEAPONTYPE_SHOTGUN,
+	WEAPONTYPE_SAWNOFF_SHOTGUN,
+	WEAPONTYPE_SPAS12_SHOTGUN,
+	WEAPONTYPE_MICRO_UZI,
+	WEAPONTYPE_MP5,
+	WEAPONTYPE_AK47,
+	WEAPONTYPE_M4,
+	WEAPONTYPE_TEC9,
+	WEAPONTYPE_COUNTRYRIFLE,
+	WEAPONTYPE_SNIPERRIFLE,
+	WEAPONTYPE_ROCKETLAUNCHER,
+	WEAPONTYPE_ROCKETLAUNCHER_HS,
+	WEAPONTYPE_FLAMETHROWER,
+	WEAPONTYPE_MINIGUN,
+	WEAPONTYPE_REMOTE_SATCHEL_CHARGE,
+	WEAPONTYPE_DETONATOR,
+	WEAPONTYPE_SPRAYCAN,
+	WEAPONTYPE_EXTINGUISHER,
+	WEAPONTYPE_CAMERA,
+	WEAPONTYPE_NIGHTVISION,
+	WEAPONTYPE_INFRARED,
+	WEAPONTYPE_PARACHUTE,
+	WEAPONTYPE_LAST_WEAPONTYPE,
+	WEAPONTYPE_ARMOUR,
+	WEAPONTYPE_RAMMEDBYCAR,
+	WEAPONTYPE_RUNOVERBYCAR,
+	WEAPONTYPE_EXPLOSION,
+	WEAPONTYPE_UZI_DRIVEBY,
+	WEAPONTYPE_DROWNING,
+	WEAPONTYPE_FALL,
+	WEAPONTYPE_UNIDENTIFIED,
+	WEAPONTYPE_ANYMELEE,
+	WEAPONTYPE_ANYWEAPON,
+	WEAPONTYPE_FLARE
+};
+
+enum eWeaponSlot
+{
+	WEAPONSLOT_TYPE_UNARMED = 0,
+	WEAPONSLOT_TYPE_MELEE,
+	WEAPONSLOT_TYPE_HANDGUN,
+	WEAPONSLOT_TYPE_SHOTGUN,
+	WEAPONSLOT_TYPE_SMG,
+	WEAPONSLOT_TYPE_RIFLE,
+	WEAPONSLOT_TYPE_SNIPER,
+	WEAPONSLOT_TYPE_HEAVY,
+	WEAPONSLOT_TYPE_THROWN,
+	WEAPONSLOT_TYPE_SPECIAL,
+	WEAPONSLOT_TYPE_GIFT,
+	WEAPONSLOT_TYPE_PARACHUTE,
+	WEAPONSLOT_TYPE_DETONATOR,
+	PED_MAX_WEAPON_SLOTS
 };
 
 enum eWeaponSkill
@@ -70,6 +160,12 @@ struct
 	uint16 nReloadSampleCrouchedA;
 	uint16 nReloadSampleCrouchedB;
 } typedef tAnimAimOffsets;
+
+// list of aimoffsets. Count: MAX_WEAPONINFO_AIM_OFFSETS (21)
+//extern tAnimAimOffsets* ms_aWeaponAimOffsets;
+
+// Utility
+extern float ATTACK_ANIM_RATE;
 
 class CWeaponInfo {
 public:
@@ -163,11 +259,11 @@ public:
 	// load weapon data file
 	static void LoadWeaponData();
 	// get weapon info for this type and with this skill
-	static CWeaponInfo *GetWeaponInfo(eWeaponType weaponType, unsigned char skill = 0);
+	static CWeaponInfo *GetWeaponInfo(eWeaponType WeaponType, int8 nSkillLevel = WEAPONSKILL_STD);
 	// get weapon type by name
-	static eWeaponType FindWeaponType(char *name);
+	static eWeaponType FindWeaponType(char* pString); // static eWeaponType FindWeaponType(char *name);
 	// get weapon fire type by name
-	static eWeaponFire FindWeaponFireType(char *name);
+	static eFireType FindWeaponFireType(char* pString); //static eWeaponFire FindWeaponFireType(char *name);
 	// initialisation
 	static void Initialise();
 	// closing
@@ -183,47 +279,47 @@ public:
 	// inlines
 	int32 GetRequiredSkillStat(eWeaponType WeaponType, int8 Skill)	{ GetWeaponInfo(WeaponType, Skill)->m_nReqStatLevel; }
 
-	eFireType GetWeaponFireType()	{ return m_eFireType; }
-	float GetTargetRange()			{ return m_fTargetRange; }
-	float GetWeaponRange()			{ return m_fWeaponRange; }
+	eFireType GetWeaponFireType()		{ return m_eFireType; }
+	float GetTargetRange()				{ return m_fTargetRange; }
+	float GetWeaponRange()				{ return m_fWeaponRange; }
 
-	int32 GetModelId()	{ return m_modelId; }
-	int32 GetModelId2()	{ return m_modelId2; }
+	int32 GetModelId()					{ return m_modelId; }
+	int32 GetModelId2()					{ return m_modelId2; }
 
-	int32 GetWeaponFlags()			{ return m_nFlags; }
+	int32 GetWeaponFlags()				{ return m_nFlags; }
 	bool IsWeaponFlagSet(uint32 flag)	{ return (m_nFlags & flag) != 0; }
 
 
-	AssocGroupId GetAnimGroup()	{ return m_animGroup; }
+	AssocGroupId GetAnimGroup()			{ return m_animGroup; }
 
-	int16 GetWeaponAmmo()			{ return m_nAmmo; }
-	int16 GetWeaponDamage()			{ return m_nDamage; }
-	CVector GetWeaponFireOffset()	{ return m_vecFireOffset; }
+	int16 GetWeaponAmmo()				{ return m_nAmmo; }
+	int16 GetWeaponDamage()				{ return m_nDamage; }
+	CVector GetWeaponFireOffset()		{ return m_vecFireOffset; }
 
-	eWeaponSkill GetSkillLevel()	{ return m_SkillLevel; }
-	float GetAccuracy()				{ return m_fAccuracy; }
-	float GetMoveSpeed()			{ return m_fMoveSpeed; }
+	eWeaponSkill GetSkillLevel()		{ return m_SkillLevel; }
+	float GetAccuracy()					{ return m_fAccuracy; }
+	float GetMoveSpeed()				{ return m_fMoveSpeed; }
 
 
 	float GetAnimLoopStart(bool bDuck)	{ if (bDuck) return GetAnim2LoopStart(); else return m_animLoopStart; }
 	float GetAnimLoopEnd(bool bDuck)	{ if (bDuck) return GetAnim2LoopEnd(); else return m_animLoopEnd; }
 	float GetAnimFireTime(bool bDuck)	{ if (bDuck) return GetAnim2FireTime(); else return m_animFireTime; }
 
-	float GetAnim2LoopStart()	{ return m_anim2LoopStart; }
-	float GetAnim2LoopEnd()		{ return m_anim2LoopEnd; }
-	float GetAnim2FireTime()	{ return m_anim2FireTime; }
+	float GetAnim2LoopStart()			{ return m_anim2LoopStart; }
+	float GetAnim2LoopEnd()				{ return m_anim2LoopEnd; }
+	float GetAnim2FireTime()			{ return m_anim2FireTime; }
 
-	float GetAnimBreakoutTime() { return m_animBreakoutTime; }
+	float GetAnimBreakoutTime()			{ return m_animBreakoutTime; }
 
 
-	float GetWeaponSpeed()		{ return m_fSpeed; }
-	float GetWeaponRadius()		{ return m_fRadius; }
-	float GetWeaponLifeSpan()	{ return m_fLifeSpan; }
-	float GetWeaponSpread()		{ return m_fSpread; }
+	float GetWeaponSpeed()				{ return m_fSpeed; }
+	float GetWeaponRadius()				{ return m_fRadius; }
+	float GetWeaponLifeSpan()			{ return m_fLifeSpan; }
+	float GetWeaponSpread()				{ return m_fSpread; }
 
-	//AnimationId GetAnimation() { return; }
-	//AnimationId GetReloadAnim()			{ return ; }
-	//AnimationId GetCrouchFireAnim()		{ return ; }
+	AnimationId GetAnimation()			{ return ANIM_WEAPON_ATTACK; }
+	AnimationId GetReloadAnim()			{ if (IsWeaponFlagSet(WEAPONTYPE_RELOAD)) return ANIM_WEAPON_RELOAD; else return ANIM_STD_WALK; }
+	AnimationId GetCrouchFireAnim()		{ if (IsWeaponFlagSet(WEAPONTYPE_CROUCHFIRE)) return ANIM_WEAPON_ATTACK_CROUCH; else return ANIM_STD_WALK; }
 	AnimationId GetCrouchReloadAnim();
 
 	/*bool IsThrowWeapon()							{ return ; }
@@ -266,6 +362,3 @@ VALIDATE_SIZE(CWeaponInfo, 0x70);
 
 // list of weapon infos. Count: MAX_WEAPON_INFOS (80)
 extern CWeaponInfo *aWeaponInfo;
-
-// list of aimoffsets. Count: MAX_WEAPONINFO_AIM_OFFSETS (21)
-//extern tAnimAimOffsets *ms_aWeaponAimOffsets;

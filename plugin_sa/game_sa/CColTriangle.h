@@ -8,7 +8,26 @@
 
 #include "PluginBase.h"
 
-class CColTriangle {
+class PLUGIN_API CColTriangle
+{
+
+public:
+	int32 m_nIndex1;
+	int32 m_nIndex2;
+	int32 m_nIndex3;
+
+	uint8 m_nSurfaceType;
+	uint8 m_nLighting;
+
+
+	void Set(int32 index1, int32 index2, int32 index3, uint8 nSurfaceType, uint8 nLighting); // Got inlined
+
+	static float CalculateLighting(uint8 light, float Scale); // got inlined
+};
+VALIDATE_SIZE(CColTriangle, 0x10);
+
+/*
+class PLUGIN_API CColTriangle {
 public:
 	unsigned short m_nVertA; // vertex index in vertices array
 	unsigned short m_nVertB; // vertex index in vertices array
@@ -18,3 +37,4 @@ public:
 };
 
 VALIDATE_SIZE(CColTriangle, 8);
+*/

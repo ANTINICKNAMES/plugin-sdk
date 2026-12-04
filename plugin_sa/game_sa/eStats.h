@@ -10,6 +10,7 @@
     https://www.gtamodding.com/wiki/List_of_statistics_(SA)
 */
 
+/*
 enum eStats {
     STAT_PROGRESS_MADE = 0,
     STAT_TOTAL_PROGRESS = 1,
@@ -317,3 +318,4 @@ enum eStats {
     STAT_MAYBE_CATALINA_MEETING = 341,
     STAT_MAYBE_WU_ZI_MEETING = 342
 };
+*/

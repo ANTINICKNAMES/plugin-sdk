@@ -30,16 +30,7 @@ enum MoveLimbResult
 };
 
 
-struct LimbOrientation
-{
-public:
-    float m_fYaw;
-    float m_fPitch;
-};
-VALIDATE_SIZE(LimbOrientation, 0x8);
-
-
-struct LimbMovementInfo 
+struct LimbMovementInfo
 {
     float maxYaw, minYaw;
     float yawD;
@@ -48,16 +39,28 @@ struct LimbMovementInfo
 };
 VALIDATE_SIZE(LimbMovementInfo, 0x18);
 
+
+struct LimbOrientation
+{
+public:
+    float yaw, pitch;
+};
+VALIDATE_SIZE(LimbOrientation, 0x8);
+
+
 class PLUGIN_API CPedIK {
 public:
+    /*
     enum {
         GUN_POINTED_SUCCESSFULLY = 1,
         LOOKAROUND_HEAD_ONLY = 2,
         AIMS_WITH_ARM = 4,
     };
+    */
 
-    CPed *m_pPed;
-    LimbOrientation m_TorsoOrien;
+    CPed* m_pPed;
+
+    LimbOrientation m_torsoOrien;
     float m_fSlopePitch;
     float m_fSlopePitchLimitMult;
     float m_fSlopeRoll;
@@ -65,26 +68,58 @@ public:
 
     union
     {
-        unsigned int m_nFlags;
+        uint32 m_flags;
         struct
         {
-            unsigned int bGunReachedTarget : 1;
-            unsigned int bTorsoUsed : 1;
-            unsigned int bUseArm : 1;
-            unsigned int bSlopePitch : 1;
+            uint32 bGunReachedTarget : 1;
+            uint32 bTorsoUsed : 1;
+            uint32 bUseArm : 1;
+            uint32 bSlopePitch : 1;
         };
     };
 
+    // todo: find addresses
+    static LimbMovementInfo ms_headInfo;
+    static LimbMovementInfo ms_headRestoreInfo;
+    static LimbMovementInfo ms_torsoInfo;
+    static LimbMovementInfo ms_upperArmInfo;
+    static LimbMovementInfo ms_lowerArmInfo;
+
+    static RwV3d XaxisIK;
+    static RwV3d YaxisIK;
+    static RwV3d ZaxisIK;
+
     //funcs
-    void RotateTorso(AnimBlendFrameData* bone, LimbOrientation& orientation, bool flag);
-    bool PointGunInDirection(float Z_angle, float arg2, bool flag, float arg4);
-    void PointGunAtPosition(CVector const& posn, float arg2);
-    static RwMatrixTag* GetWorldMatrix(RwFrame* frame, RwMatrixTag* transformMat);
+     
+    //CPedIK(CPed* pPed);
 
-    static MoveLimbResult MoveLimb(LimbOrientation& TorsoOrien, float yaw, float pitch, LimbMovementInfo &LimbMoveInfo);
-    static MoveLimbResult MoveLimb(LimbOrientation& TorsoOrien, float yaw, float pitch, LimbMovementInfo &LimbMoveInfo,
-        float fNormalize); 
+    static MoveLimbResult MoveLimb(LimbOrientation& limb, float yaw, float pitch, LimbMovementInfo& limbInfo);
+    static MoveLimbResult MoveLimb(LimbOrientation& limb, float yaw, float pitch, LimbMovementInfo& limbInfo, float fBlendAmount);
 
+    static RwMatrixTag* GetWorldMatrix(RwFrame* pFrame, RwMatrix* pMatrix);
+
+    void ExtractYawAndPitchWorld(RwMatrix* pMatrix, float& yaw, float& pitch);
+
+    bool PointGunAtPosition(const CVector& pos, float fBlendAmount);
+    bool PointGunInDirection(float yaw, float pitch, bool bRollPitch, float fBlendAmount);
+    void RotateTorso(AnimBlendFrameData* pFrameData, LimbOrientation& torso, bool bCancelRoll);
+    void StopUsingTorso(); // 0x5FE8E0 (?)
+    
+    void RotateTorsoForArm(const CVector& vecTarget); 
+
+    void PitchForSlope();
+
+    // inlines
+    void SetFlag(uint32 flag)   { m_flags |= flag; } // 0x5FE8F0 (?)
+    void ClearFlag(uint32 flag) { m_flags &= ~(flag); } // 0x5FE8D0 (?)
+    bool IsFlagSet(uint32 flag) { return (m_flags & flag) != 0; } // 0x5FE8C0 (?)
+
+    float GetSlopeAngle()           { return m_fSlopePitch; }
+    void SetSlopeAngle(float f)     { m_fSlopePitch = f; }
+    float GetSlopeRollAngle()       { return m_fSlopeRoll; }
+    void SetSlopeRollAngle(float f) { m_fSlopeRoll = f; }
+    float GetBodyRollAngle()        { return m_fBodyRoll; }
+    void SetBodyRollAngle(float f)  { m_fBodyRoll = f; }
 };
 
 VALIDATE_SIZE(CPedIK, 0x20);

@@ -108,7 +108,7 @@ public:
 
 	void PointArm(char* idString, int32 armId, CPed* pPed, CEntity* pEntity, int32 offsetBoneTag, RwV3d* pOffsetPos, float speed, int32 blendTime, float cullDist);
 	bool IsArmPointing(int32 armId, CPed* pPed);
-	void AbortPointArm(int32 armId, CPed* pPed, int32 blendTime);
+	void AbortPointArm(int32 armId, CPed* pPed, int32 blendTime = 250);
 
 	bool IsFacingTarget(CPed* pPed, int32 slotId);
 

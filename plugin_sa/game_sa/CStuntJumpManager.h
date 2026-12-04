@@ -32,14 +32,14 @@ typedef CPool<CStuntJump> CStuntJumpsPool;
 
 class CStuntJumpManager {
 public:
-    static inline CStuntJumpsPool*& mp_poolStuntJumps = *(CStuntJumpsPool**)0xA9A888;
-    static inline CStuntJump*& mp_Active = *(CStuntJump**)0xA9A88C; // nullptr
-    static inline bool& m_bActive = *(bool*)0xA9A890;
-    static inline bool& m_bHitReward = *(bool*)0xA9A891;
-    static inline uint32_t& m_iTimer = *(uint32_t*)0xA9A894;
-    static inline eJumpState& m_jumpState = *(eJumpState*)0xA9A898;
-    static inline int32_t& m_iNumJumps = *(int32_t*)0xA9A89C;
-    static inline uint32_t& m_iNumCompleted = *(uint32_t*)0xA9A8A0;
+    static CStuntJumpsPool*& mp_poolStuntJumps; // = *(CStuntJumpsPool**)0xA9A888;
+    static CStuntJump*& mp_Active; // = *(CStuntJump**)0xA9A88C; // nullptr
+    static bool& m_bActive; // = *(bool*)0xA9A890;
+    static bool& m_bHitReward; // = *(bool*)0xA9A891;
+    static uint32_t& m_iTimer; // = *(uint32_t*)0xA9A894;
+    static eJumpState& m_jumpState; // = *(eJumpState*)0xA9A898;
+    static int32_t& m_iNumJumps; // = *(int32_t*)0xA9A89C;
+    static uint32_t& m_iNumCompleted; // = *(uint32_t*)0xA9A8A0;
 
     static bool Save();
     static bool Load();

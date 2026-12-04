@@ -8,7 +8,7 @@
 
 #include "PluginBase.h"
 #include "CVector.h"
-#include "eWeaponType.h"
+#include "CWeaponInfo.h"
 
 class CEntity;
 

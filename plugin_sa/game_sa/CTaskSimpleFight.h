@@ -108,7 +108,7 @@ protected:
 public:
 
 	static tMeleeComboSet* m_aComboData; //[13];
-	static CVector& m_aHitOffset; //[7];
+	static CVector* m_aHitOffset; //[7];
 	static CColModel& m_sStrikeColModel;
 	static CCollisionData& m_sStrikeColData;
 	static CColSphere* m_sStrikeSpheres; //[1];

@@ -7,7 +7,7 @@
 #pragma once
 
 #include "PluginBase.h"
-#include "eWeaponType.h"
+#include "CWeaponInfo.h"
 #include "FxSystem_c.h"
 #include "CVector2D.h"
 #include "CColPoint.h"

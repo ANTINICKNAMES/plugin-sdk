@@ -9,7 +9,7 @@
 #include "PluginBase.h"
 #include "CAnimBlendSequence.h"
 
-class CAnimBlendHierarchy {
+class PLUGIN_API CAnimBlendHierarchy {
 public:
     uint32_t m_hashKey;
     CAnimBlendSequence *m_pSequences;

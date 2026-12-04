@@ -143,11 +143,11 @@ public:
     SUPPORTED_10US void UpdateTimeStep(float speedMult, float timeMult);
 
     // TODO
-    void SetFlag(uint32 flag);
-    void ClearFlag(uint32 flag);
-    uint32 GetFlags();
-    void SetFlags(uint32 flags);
-    bool IsFlagSet(uint32 flags);
+    void SetFlag(uint32 flag)               { m_nFlags |= flag; }
+    void ClearFlag(uint32 flag)             { m_nFlags &= ~(flag); }
+    uint32 GetFlags()                       { return m_nFlags; }
+    void SetFlags(uint32 flags)             { m_nFlags = flags; }
+    bool IsFlagSet(uint32 flags)            { return (m_nFlags & flags) != 0; }
 
     void SetBlendAmount(float f)            { m_fBlendAmount = f; }
     float GetBlendAmount() const            { return m_fBlendAmount; }
@@ -160,20 +160,20 @@ public:
     float GetCurrentTime()                  { return m_fCurrentTime; }
     float GetTotalTime()                    { return m_pAnimBlendHierarchy->m_fTotalTime; }
 
-    CAnimBlendHierarchy* GetAnimHierarchy(); // {}
+    CAnimBlendHierarchy* GetAnimHierarchy() { return m_pAnimBlendHierarchy; }
 
     int32 GetNumNodes() const               { return m_iNumAnimBlendNodes; }
 
-    RwLLLink* GetList() { return &m_link; } // ListLink*
+    RwLLLink* GetList()                     { return &m_link; } // ListLink*
 
-    uint32 GetAnimHashKey();
+    uint32 GetAnimHashKey()                 { return GetAnimHierarchy()->m_hashKey; }
 
 
-    int32 GetAnimId();
-    int32 GetAnimGrp();
+    int32 GetAnimId()                       { return m_animId; }
+    int32 GetAnimGrp()                      { return m_animGrp; }
 
-    void SetAnimId(int32);
-    void SetAnimGrp(int32);
+    void SetAnimId(int32 id)                { m_animId = id; }
+    void SetAnimGrp(int32 grp)              { m_animGrp = grp; }
 
     
     //void SetFinishCallback(CAnimBlendAssocationCallback cb, void* pData);

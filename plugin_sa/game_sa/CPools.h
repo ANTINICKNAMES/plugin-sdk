@@ -18,10 +18,13 @@ Do not delete this comment block. Respect others' work!
 #include "CPedIntelligence.h"
 #include "CPtrNodeSingleLink.h"
 #include "CPtrNodeDoubleLink.h"
+#include "CStuntJumpManager.h"
 
 #ifdef GetObject
 #undef GetObject
 #endif
+
+//typedef CPool<CStuntJump> CStuntJumpsPool;
 
 class CPools {
 public:
@@ -35,6 +38,7 @@ public:
     static CPool<CPedIntelligence>         *&ms_pPedIntelligencePool;
     static CPool<CPtrNodeSingleLink>       *&ms_pPtrNodeSingleLinkPool;
     static CPool<CPtrNodeDoubleLink>       *&ms_pPtrNodeDoubleLinkPool;
+    //static CPool<CStuntJump>               *&mp_poolStuntJumps;
 
     // dummy function; returns "-1"
     static int CheckBuildingAtomics();

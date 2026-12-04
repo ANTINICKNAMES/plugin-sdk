@@ -8,7 +8,7 @@
 #include "PluginBase.h"
 #include "ePedType.h"
 #include "eScriptCommands.h"
-#include "eWeaponType.h"
+#include "CWeaponInfo.h"
 #include "CPed.h"
 
 enum eScriptParameterType {

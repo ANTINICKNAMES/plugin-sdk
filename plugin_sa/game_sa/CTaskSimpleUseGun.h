@@ -31,6 +31,8 @@ class CTaskSimpleUseGun : public CTaskSimple
 protected:
     CTaskSimpleUseGun(plugin::dummy_func_t a) : CTaskSimple(a) {}
 public:
+    static float& WEAPON_RE_AIM_RATE;
+
     bool m_bIsFinished;
     bool m_bIsInControl;
     bool m_bMoveControl;

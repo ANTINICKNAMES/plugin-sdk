@@ -8,7 +8,7 @@
 
 #include "PluginBase.h"
 #include "CPedDamageResponse.h"
-#include "eWeaponType.h"
+#include "CWeaponInfo.h"
 
 class CEntity;
 class CPed;

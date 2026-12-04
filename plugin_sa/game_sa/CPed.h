@@ -22,7 +22,7 @@
 #include "CWeapon.h"
 #include "CVector2D.h"
 #include "CPedType.h"
-#include "eWeaponType.h"
+#include "CWeaponInfo.h"
 #include "CAnimBlendAssociation.h"
 #include "CFire.h"
 
@@ -626,8 +626,8 @@ public:
 
     bool IsAlive();
 
-    void GetBonePosition(RwV3d& posn, uint32_t boneTag, bool bCalledFromCamera);
-    void GetTransformedBonePosition(RwV3d& posn, uint32_t boneTag, bool bCalledFromCamera);
+    void GetBonePosition(RwV3d& posn, uint32_t boneTag, bool bCalledFromCamera = false);
+    void GetTransformedBonePosition(RwV3d& posn, uint32_t boneTag, bool bCalledFromCamera = false);
 
     void ReleaseCoverPoint();
 

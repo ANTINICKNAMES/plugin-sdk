@@ -6,6 +6,7 @@
 */
 #pragma once
 
+/*
 enum eStatsReactions {
     STAT_INC_CYCLE_STAMINA = 0,
     STAT_INC_SWIM_STAMINA = 1,
@@ -67,3 +68,4 @@ enum eStatsReactions {
     STAT_TIMELIMIT_DEATH_HEALTH = 57,
     STAT_TIMELIMIT_ADD_TO_HEALTH = 58
 };
+*/

@@ -13,7 +13,7 @@
 #include "CQuaternion.h"
 #include "CRealTimeShadow.h"
 #include "CRepeatSector.h"
-#include "eWeaponType.h"
+#include "CWeaponInfo.h"
 
 class CPhysical : public CEntity {
 protected:
